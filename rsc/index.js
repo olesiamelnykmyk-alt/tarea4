@@ -1,20 +1,25 @@
-// let isPalindromo = prompt("Give me a word ")
-let isPalindromo = "reconocer"
+let isPalindromo = prompt("Give me a word ")
 
-
-function checkPalindromo(string){
-    let letterFromI = []
-    let letterFromF = []
-        for(i=0; i<=string.length-1; i++){
-         letterFromI.push(string[i])
-
+function checkPalindromo(word){
+    let reverseWord = ""
+        for(let i = word.length-1; i>=0; i--){
+         reverseWord += `${word[i]}`
+        }
+return (word==reverseWord)
 }
-console.log(letterFromI)
+console.log(`Is this word is Palimdrome? ${checkPalindromo(isPalindromo)}`)
 
-
-for(i=length-1; i<=isPalindromo.length+1; i--){
-    letterFromF.push(isPalindromo[i])
-
-}  
+function checkPalindromo2(word){
+    let limite =Math.floor(word.length/2)
+    if (word.length%2!=0) limite--
+    let isPalindrome = true
+    for(let i=0; i<=limite; i++){
+        if (word[i]!=word[word.length-1-i]){
+            isPalindrome = false
+            break
+        }
+    }
+    return isPalindrome
 }
-console.log(letterFromF)
+console.log(`Is this word is Palimdrome? ${checkPalindromo2(isPalindromo)}`)
+
